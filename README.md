@@ -1,59 +1,183 @@
-# ServiceHub
+# ServiceHub - Plataforma de Gestión de Servicios
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.1.
+Una plataforma moderna y profesional para la gestión integral de servicios empresariales, desarrollada con HTML, Tailwind CSS y JavaScript vanilla.
 
-## Development server
+## 🚀 Características
 
-To start a local development server, run:
+- **Dashboard Interactivo**: Métricas en tiempo real y actividad reciente
+- **Gestión de Demanda**: CRUD completo para demandas de servicios
+- **Diseño Responsive**: Optimizado para desktop, tablet y móvil
+- **Interfaz Moderna**: Diseño limpio con Tailwind CSS
+- **Almacenamiento Local**: Datos persistentes en localStorage
+- **Navegación Intuitiva**: SPA (Single Page Application) con JavaScript
 
-```bash
-ng serve
+## 🛠️ Tecnologías Utilizadas
+
+- **HTML5**: Estructura semántica y accesible
+- **Tailwind CSS**: Framework de utilidades para diseño
+- **JavaScript ES6+**: Funcionalidades interactivas
+- **Font Awesome**: Iconografía profesional
+- **Google Fonts**: Tipografía Inter para mejor legibilidad
+
+## 📦 Instalación
+
+### Prerrequisitos
+- Node.js (versión 14 o superior)
+- npm o yarn
+
+### Pasos de Instalación
+
+1. **Clonar el repositorio**
+   ```bash
+   git clone <repository-url>
+   cd service-hub
+   ```
+
+2. **Instalar dependencias**
+   ```bash
+   npm install
+   ```
+
+3. **Iniciar servidor de desarrollo**
+   ```bash
+   npm run dev
+   ```
+
+4. **Abrir en el navegador**
+   ```
+   http://localhost:3000
+   ```
+
+## 🎯 Uso
+
+### Dashboard Principal
+- Visualiza métricas clave de demandas
+- Accede a actividad reciente
+- Utiliza acciones rápidas para navegación
+
+### Gestión de Demanda
+- **Crear**: Nuevas demandas con formulario completo
+- **Filtrar**: Por estado, prioridad y fechas
+- **Editar**: Modificar demandas existentes
+- **Eliminar**: Con confirmación de seguridad
+
+### Navegación
+- Menú responsive con navegación móvil
+- Secciones modulares (Dashboard, Demanda, Servicios, Reportes)
+- Transiciones suaves entre secciones
+
+## 📁 Estructura del Proyecto
+
+```
+service-hub/
+├── index.html              # Página principal
+├── package.json            # Configuración y dependencias
+├── tailwind.config.js      # Configuración de Tailwind
+├── postcss.config.js       # Configuración de PostCSS
+├── public/
+│   └── favicon.ico        # Icono de la aplicación
+└── src/
+    ├── styles/
+    │   └── main.css       # Estilos principales con Tailwind
+    └── js/
+        ├── app.js         # Aplicación principal
+        ├── dashboard.js   # Módulo de dashboard
+        └── demanda.js     # Módulo de gestión de demanda
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🎨 Personalización
 
-## Code scaffolding
+### Colores
+Los colores principales se pueden modificar en `tailwind.config.js`:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```javascript
+colors: {
+  primary: {
+    500: '#3b82f6',  // Color principal
+    600: '#2563eb',  // Color hover
+    // ... más variaciones
+  }
+}
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Datos de Ejemplo
+Los datos iniciales se encuentran en `src/js/app.js` en el método `loadDemandaData()`.
 
+## 🔧 Scripts Disponibles
+
+- `npm run dev`: Servidor de desarrollo con live-reload
+- `npm run build`: Construcción para producción
+- `npm start`: Iniciar servidor de producción
+
+## 📱 Responsive Design
+
+La aplicación está optimizada para:
+- **Desktop**: 1024px y superior
+- **Tablet**: 768px - 1023px
+- **Mobile**: 320px - 767px
+
+## 🚀 Despliegue
+
+### Opción 1: Servidor Estático
 ```bash
-ng generate --help
+npm run build
+# Subir archivos a cualquier servidor web
 ```
 
-## Building
-
-To build the project run:
-
+### Opción 2: Vercel/Netlify
 ```bash
-ng build
+# Conectar repositorio a Vercel o Netlify
+# Despliegue automático en cada push
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
+### Opción 3: GitHub Pages
 ```bash
-ng test
+# Configurar GitHub Actions para despliegue automático
 ```
 
-## Running end-to-end tests
+## 🔮 Roadmap
 
-For end-to-end (e2e) testing, run:
+### Próximas Funcionalidades
+- [ ] Módulo de Servicios completo
+- [ ] Sistema de Reportes y Analytics
+- [ ] Integración con APIs externas
+- [ ] Autenticación de usuarios
+- [ ] Notificaciones push
+- [ ] Modo oscuro
+- [ ] Exportación de datos (PDF, Excel)
 
-```bash
-ng e2e
-```
+### Mejoras Técnicas
+- [ ] PWA (Progressive Web App)
+- [ ] Service Workers para offline
+- [ ] Optimización de performance
+- [ ] Testing automatizado
+- [ ] CI/CD pipeline
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## 🤝 Contribución
 
-## Additional Resources
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia MIT. Ver `LICENSE` para más detalles.
+
+## 👥 Equipo
+
+- **Desarrollo Frontend**: HTML, Tailwind CSS, JavaScript
+- **Diseño UX/UI**: Interfaz moderna y responsive
+- **Arquitectura**: Modular y escalable
+
+## 📞 Soporte
+
+Para soporte técnico o consultas:
+- Crear un issue en GitHub
+- Contactar al equipo de desarrollo
+- Revisar la documentación
+
+---
+
+**ServiceHub** - Simplificando la gestión de servicios empresariales 🚀

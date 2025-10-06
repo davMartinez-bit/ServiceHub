@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceHub - Login</title>
+    <meta name="theme-color" content="#3b82f6">
+    <link rel="stylesheet" href="assets/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <!-- GSAP -->
+    <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary-50 via-white to-blue-50 font-sans relative overflow-hidden">
+    <!-- Glows -->
+    <div class="pointer-events-none absolute inset-0 z-0">
+        <div class="absolute -top-24 -left-24 w-72 h-72 bg-primary-200 rounded-full blur-3xl opacity-40"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-blue-200 rounded-full blur-3xl opacity-40"></div>
+    </div>
+
+    <!-- Layout -->
+    <div class="relative z-20 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <!-- Introducción -->
+            <div class="text-center md:text-left">
+                <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-primary-700">ServiceHub</h1>
+                <p class="mt-3 text-gray-600 text-base md:text-lg">Gestiona tus servicios, solicitudes y reportes en un solo lugar.</p>
+                <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-600">
+                    <li class="flex items-center"><span class="w-2 h-2 bg-primary-500 rounded-full mr-2"></span>Acceso seguro por rol</li>
+                    <li class="flex items-center"><span class="w-2 h-2 bg-primary-500 rounded-full mr-2"></span>Panel responsivo</li>
+                    <li class="flex items-center"><span class="w-2 h-2 bg-primary-500 rounded-full mr-2"></span>Interacciones fluidas</li>
+                    <li class="flex items-center"><span class="w-2 h-2 bg-primary-500 rounded-full mr-2"></span>Animaciones GSAP</li>
+                </ul>
+            </div>
+
+            <!-- Contenedor Login -->
+            <div>
+                <div id="login-card" class="w-full bg-white/80 backdrop-blur shadow-soft rounded-2xl p-6 sm:p-8 border border-gray-100">
+                    <div class="mb-6 text-center">
+                        <h2 class="text-xl font-bold text-gray-900">Accede a tu cuenta</h2>
+                        <p class="text-gray-500 mt-1 text-sm">Ingresa tus credenciales para continuar</p>
+                    </div>
+                    <form id="login-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="email" class="form-input" placeholder="tu@empresa.com" required>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="block text-sm font-medium text-gray-700">Contraseña</label>
+                                <a href="#" class="text-xs text-primary-600 hover:text-primary-700">¿Olvidaste tu contraseña?</a>
+                            </div>
+                            <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Rol</label>
+                            <select id="role" class="form-select" required>
+                                <option value="contratista">Contratista</option>
+                                <option value="cliente">Cliente</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary w-full">Ingresar</button>
+                    </form>
+
+                    <!-- Acceso rápido de desarrollo -->
+                    <div id="dev-quick" class="mt-6">
+                        <p class="text-xs text-gray-500 mb-2">Acceso rápido (dev):</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button data-role="contratista" class="px-3 py-2 rounded-md text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors">Entrar Contratista</button>
+                            <button data-role="cliente" class="px-3 py-2 rounded-md text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors">Entrar Cliente</button>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-4 text-center text-xs text-gray-500">Protegido por autenticación local. Solo frontend.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../src/js/auth.js"></script>
+    <script src="../src/js/animations.js"></script>
+    <script>
+        // Mostrar quick login si dev=1
+        (function(){
+            const params = new URLSearchParams(location.search);
+            if (params.get('dev') === '1') {
+                const quick = document.getElementById('dev-quick');
+                if (quick) quick.classList.remove('hidden');
+            }
+        })();
+    </script>
+</body>
+</html>

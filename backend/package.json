@@ -1,0 +1,23 @@
+{
+  "name": "servicehub-backend",
+  "version": "1.0.0",
+  "description": "ServiceHub REST API (Express + MySQL)",
+  "main": "app.js",
+  "scripts": {
+    "dev": "nodemon app.js",
+    "start": "node app.js"
+  },
+  "keywords": ["servicehub", "express", "mysql2", "api"],
+  "author": "ServiceHub Team",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.9.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
+
